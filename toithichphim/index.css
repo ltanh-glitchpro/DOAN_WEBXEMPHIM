@@ -1,0 +1,767 @@
+
+
+/* =========================================
+   1. RESET & VARIABLES
+   ========================================= */
+:root {
+    --bg-dark: #111111;
+    --bg-body: #1a1a1a;
+    --bg-nav: #1a1a1a;
+    --text-color: #cccccc;
+    --highlight: #f39c12;
+    --pink: #ff5e95;
+    --border: #333333;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-body);
+    color: #fff;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* =========================================
+   2. HEADER & SEARCH (FIX LỆCH)
+   ========================================= */
+.header-top {
+    background-color: var(--bg-dark);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Căn giữa tất cả theo chiều dọc */
+}
+
+.search-box {
+    position: relative;
+    width: 40%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 15px 10px 40px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: #333;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus { border-color: var(--pink); }
+
+.search-box i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Cụm chứa các icon và avatar - Dùng Flexbox cố định */
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Nút icon header (Lịch sử, Bookmark) */
+.btn-icon-head {
+    background: #333;
+    border: none;
+    color: #aaa;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px; /* Bo góc nhẹ chuyên nghiệp */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 1.1rem;
+}
+
+.btn-icon-head:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+/* Avatar viền hồng chuyên nghiệp */
+.user-menu-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.user-avatar-wrapper {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    object-fit: cover;
+    display: block;
+}
+
+.admin-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: #ff4757;
+    color: #fff;
+    font-size: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #fff;
+    z-index: 5;
+}
+
+/* =========================================
+   3. NAVIGATION & DROPDOWN
+   ========================================= */
+.main-nav {
+    background-color: #222;
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-list {
+    display: flex;
+    list-style: none;
+}
+
+.nav-list > li {
+    border-right: 1px solid var(--border);
+    position: relative;
+}
+
+.nav-list li a {
+    display: block;
+    padding: 15px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-list li.active, .nav-list li:hover { background-color: #333; }
+.nav-list li:hover > a { color: #fff; }
+
+.has-dropdown:hover .dropdown-content { display: block; }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1a2a3a;
+    min-width: 200px;
+    z-index: 1000;
+    list-style: none;
+    box-shadow: 0 8px 16px var(--shadow);
+    border-top: 2px solid var(--highlight);
+}
+
+.dropdown-content li a {
+    padding: 12px 15px;
+    font-size: 14px;
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.dropdown-content li a:hover {
+    background-color: #253545;
+    color: #fff;
+    padding-left: 25px;
+}
+
+/* =========================================
+   4. MOVIE CARDS & GRIDS (221x263)
+   ========================================= */
+.updates-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.movie-card {
+    position: relative;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.movie-card:hover { transform: translateY(-5px); }
+
+.poster-sm {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    position: relative;
+    background: #000; /* Nền đen tránh hở skeleton */
+}
+
+.poster-sm img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2; /* Đảm bảo nằm trên Skeleton */
+}
+
+/* Badges */
+.status-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    z-index: 10;
+    text-transform: uppercase;
+}
+
+.bg-ongoing { background: #2ecc71; }
+.bg-completed { background: #e74c3c; }
+.bg-coming { background: #f1c40f; }
+
+/* =========================================
+   5. USER MENU DROPDOWN (BOX CHI TIẾT)
+   ========================================= */
+.user-dropdown-box {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    width: 260px;
+    background: #1f1f1f;
+    border-radius: 12px;
+    padding: 15px;
+    border: 1px solid #333;
+    z-index: 9999;
+    box-shadow: 0 10px 30px var(--shadow);
+}
+
+.admin-link-item a {
+    background: #3a1c1c !important;
+    color: #ff4d4d !important;
+    font-weight: bold !important;
+    border-radius: 6px;
+}
+
+.admin-link-item a:hover { background: #4b1313 !important; }
+
+/* =========================================
+   6. SKELETON LOADERS (FIX ĐÈ MÀU)
+   ========================================= */
+.skeleton {
+    position: absolute; /* Fix lỗi đè màu */
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(110deg, #222 8%, #333 18%, #222 33%);
+    border-radius: 8px;
+    background-size: 200% 100%;
+    animation: 1.5s shine linear infinite;
+    z-index: 1; /* Nằm dưới ảnh thực */
+}
+
+@keyframes shine {
+    to { background-position-x: -200%; }
+}
+
+/*đăng nhập ===============================*/
+/* --- CSS MODAL ĐĂNG NHẬP (Theo mẫu image_63c2c1.png) --- */
+.auth-modal {
+    display: none; /* Mặc định ẩn, hiện bằng JS */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 9999;
+    align-items: center; justify-content: center;
+}
+
+.modal-overlay {
+    position: absolute; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Làm tối nền phía sau */
+}
+
+.modal-container {
+    position: relative;
+    background: #232731; /* Màu nền tối như ảnh mẫu */
+    width: 90%; max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 20px;
+    color: white;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.modal-close {
+    position: absolute; top: 15px; right: 20px;
+    background: #3d4454; border: none; color: #fff;
+    width: 30px; height: 30px; border-radius: 50%;
+    cursor: pointer; font-size: 18px; line-height: 30px;
+}
+
+.modal-title {
+    text-align: center; font-size: 24px; font-weight: bold;
+    margin-bottom: 30px; color: #fff;
+}
+
+/* Nút Google */
+.btn-google-login {
+    display: flex; align-items: center; justify-content: center;
+    background: #1a1a1a; color: #aaa; text-decoration: none;
+    padding: 12px; border-radius: 30px; margin-bottom: 25px;
+    font-weight: 600; border: 1px solid #333; transition: 0.3s;
+}
+.btn-google-login:hover { background: #222; color: #fff; }
+.btn-google-login img { width: 20px; margin-right: 12px; }
+
+/* Form Nhập Liệu */
+.auth-form input {
+    width: 100%; padding: 14px 15px; margin-bottom: 20px;
+    background: #1c2029; border: 1px solid #3d4454;
+    border-radius: 10px; color: white; outline: none;
+    font-size: 15px;
+}
+
+.auth-form input::placeholder { color: #555; font-style: italic; }
+
+.remember-me {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 20px; font-size: 14px; color: #ccc;
+}
+
+/* Captcha Giả Lập (Cloudflare Style) */
+.cloudflare-captcha {
+    background: #1c2029; border: 1px solid #3d4454;
+    padding: 12px; border-radius: 8px;
+    display: flex; justify-content: space-between;
+    align-items: center; margin-bottom: 25px;
+}
+
+/* Nút Đăng Nhập Hồng */
+.btn-submit-login {
+    width: 100%; padding: 15px;
+    background: #b54f6b; /* Màu hồng tối như mẫu */
+    border: none; border-radius: 10px;
+    color: #fff; font-weight: bold; cursor: pointer;
+    font-size: 16px; transition: 0.3s;
+}
+.btn-submit-login:hover { background: #ff5e95; }
+
+/*-----------Logo-------------------*/
+/* Chỉnh kích thước Logo mới */
+.logo a img {
+    transition: transform 0.3s ease;
+}
+
+.logo a img:hover {
+    transform: scale(1.05); /* Hiệu ứng phóng nhẹ khi di chuột */
+}
+
+/*Hiệu ứng hover trang chủ*/
+/* --- CSS NÂNG CẤP HIỆU ỨNG --- */
+
+/* Thùng chứa Poster chung */
+.poster, .poster-sm {
+    position: relative;
+    overflow: hidden; /* Quan trọng: để ảnh không tràn ra ngoài khi zoom */
+    border-radius: 8px;
+    background: #000;
+}
+
+/* Hiệu ứng ảnh co giãn */
+.poster img, .poster-sm img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease; /* Thời gian co giãn */
+}
+
+/* Lớp phủ khi Hover */
+.poster-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Làm tối nền khi hover */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0; /* Mặc định ẩn */
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+/* Nút Xem chi tiết bên trong lớp phủ */
+.btn-view-detail {
+    background: #ff4757;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    transform: translateY(20px); /* Đẩy nút xuống một chút */
+    transition: transform 0.3s ease;
+}
+
+/* Hiệu ứng khi di chuột vào Card */
+.trending-card:hover .poster img, 
+.update-item:hover .poster-sm img {
+    transform: scale(1.1); /* Phóng to ảnh 10% */
+}
+
+.trending-card:hover .poster-overlay, 
+.update-item:hover .poster-sm-overlay {
+    opacity: 1; /* Hiện lớp phủ */
+}
+
+.trending-card:hover .btn-view-detail, 
+.update-item:hover .btn-view-detail {
+    transform: translateY(0); /* Nút bay lên vị trí cũ */
+}
+
+/* Badge Điểm đánh giá */
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px; /* Chuyển sang góc phải cho thoáng */
+    background: rgba(241, 196, 15, 0.9); /* Màu vàng sao */
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+/* Gợi ý tìm kiếm tức thì */
+/* --- CSS CHO LIVE SEARCH SUGGESTIONS --- */
+.search-box {
+    position: relative; /* Quan trọng để định vị danh sách gợi ý */
+}
+
+/* Hộp danh sách gợi ý */
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #1f232a; /* Màu nền tối */
+    border: 1px solid #333;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: none; /* Mặc định ẩn */
+    max-height: 400px;
+    overflow-y: auto; /* Cho phép cuộn nếu danh sách dài */
+}
+
+/* Từng dòng phim gợi ý */
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #2a2e35;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.suggestion-item:last-child { border-bottom: none; }
+.suggestion-item:hover { background: #2c3038; }
+
+/* Ảnh nhỏ bên trái */
+.suggestion-item img {
+    width: 40px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-right: 12px;
+}
+
+/* Thông tin bên phải */
+.suggestion-info h4 {
+    margin: 0 0 3px 0;
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+}
+
+.suggestion-info span {
+    font-size: 11px;
+    color: #888;
+    display: block;
+}
+
+.suggestion-info .alt-name {
+    color: #ff5e95;
+    font-style: italic;
+    font-size: 11px;
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis; 
+    max-width: 200px;
+}
+
+/* --- CSS CHO MENU USER DROPDOWN --- */
+
+/* 1. Khung chứa Dropdown */
+.user-dropdown-box {
+    display: none; /* Mặc định ẩn */
+    position: absolute;
+    top: 60px; /* Cách top header một chút */
+    right: 0;
+    width: 280px;
+    background-color: #1f1f1f; /* Màu nền tối dịu */
+    border: 1px solid #333;
+    border-radius: 12px; /* Bo góc mềm mại */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5); /* Đổ bóng tạo chiều sâu */
+    overflow: hidden;
+    z-index: 1000;
+    animation: fadeInDropdown 0.2s ease-in-out;
+}
+
+/* Hiệu ứng hiện ra nhẹ nhàng */
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Phần Header của Menu (Avatar + Tên) */
+.user-header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: #252525;
+    border-bottom: 1px solid #333;
+}
+
+/* Ảnh Avatar lớn trong menu */
+.menu-avatar-large {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Bo tròn hoàn toàn */
+    object-fit: cover;
+    border: 2px solid #ff5e95; /* Viền màu hồng chủ đạo */
+    margin-right: 12px;
+}
+
+/* Phần text thông tin */
+.user-info-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-display-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+.user-role-text {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* 3. Danh sách liên kết bên dưới */
+.user-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.user-links li {
+    border-bottom: 1px solid #2a2a2a;
+}
+.user-links li:last-child {
+    border-bottom: none;
+}
+
+/* Style chung cho các thẻ A bên trong */
+.user-links a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #e0e0e0; /* Màu chữ trắng xám */
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+/* Icon bên trái chữ */
+.user-links a i {
+    width: 25px; /* Cố định chiều rộng để thẳng hàng text */
+    text-align: center;
+    margin-right: 10px;
+    color: #888;
+}
+
+/* Hiệu ứng khi di chuột vào dòng */
+.user-links a:hover {
+    background-color: #333;
+    color: #ff5e95; /* Chữ chuyển màu hồng */
+    padding-left: 25px; /* Hiệu ứng đẩy nhẹ sang phải */
+}
+
+.user-links a:hover i {
+    color: #ff5e95;
+}
+
+/* 4. Tùy chỉnh riêng cho dòng "Trang Quản Trị" */
+.admin-link-item a {
+    color: #ffca28; /* Màu vàng Gold nổi bật */
+    font-weight: bold;
+    background: rgba(255, 202, 40, 0.05); /* Nền vàng rất nhạt */
+}
+
+.admin-link-item a i {
+    color: #ffca28;
+}
+
+.admin-link-item a:hover {
+    background-color: rgba(255, 202, 40, 0.15);
+    color: #ffd54f;
+}
+
+/* Mũi tên nhỏ bên phải dòng admin (nếu có) */
+.admin-link-item .arrow {
+    margin-left: auto; /* Đẩy sang tận cùng bên phải */
+    font-size: 10px;
+}
+
+/* 5. Tùy chỉnh dòng Đăng xuất */
+.logout-item a {
+    color: #ff4d4d; /* Màu đỏ nhạt cảnh báo */
+}
+.logout-item a i {
+    color: #ff4d4d;
+}
+.logout-item a:hover {
+    background-color: rgba(255, 77, 77, 0.1);
+    color: #ff6666;
+}
+
+/* CSS cho thông báo lỗi trong Modal */
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    animation: shake 0.3s ease-in-out;
+}
+
+.alert-error i {
+    font-size: 18px;
+}
+
+/* Hiệu ứng rung lắc để gây chú ý */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* =========================================
+   CSS TỐI ƯU RESPONSIVE CHO TRANG CHỦ
+   ========================================= */
+
+/* 1. Grid Mới Cập Nhật - Ép 2 phim/hàng trên điện thoại (Sửa lỗi image_7d76e4.png) */
+.updates-grid { 
+    display: grid; 
+    grid-template-columns: repeat(5, 1fr); /* PC: 5 cột */
+    gap: 20px; 
+}
+
+@media (max-width: 1024px) {
+    .updates-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .updates-grid { grid-template-columns: repeat(3, 1fr); gap: 15px; }
+}
+
+@media (max-width: 480px) {
+    .updates-grid { 
+        grid-template-columns: repeat(2, 1fr) !important; /* Mobile: 2 phim/hàng */
+        gap: 10px; 
+    }
+    .update-item .poster-sm {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 221/263; /* Giữ tỷ lệ poster chuẩn */
+    }
+}
+
+/* 2. Banner Hero - Tối ưu chữ và chiều cao */
+@media (max-width: 768px) {
+    .hero-slider-container { height: 350px; }
+    .hero-title { font-size: 1.8rem !important; }
+    .hero-description, .hero-tags { display: none; } /* Ẩn bớt để màn hình thoáng */
+}
+
+/* 3. Khối Hoàn Thành & Đang Chiếu (Sửa lỗi image_7d6fc6.png) */
+@media (max-width: 992px) {
+    .showcase-row { 
+        flex-direction: column; /* Chuyển tiêu đề lên trên slider */
+        padding: 0 15px; 
+        align-items: flex-start;
+    }
+    .showcase-sidebar { 
+        width: 100% !important; 
+        margin-bottom: 20px; 
+        padding-right: 0;
+    }
+    .showcase-sidebar h2 { font-size: 1.4rem; }
+    .landscape-card { flex: 0 0 180px; } /* Thu nhỏ card ngang trên mobile */
+    .landscape-poster { height: 101px; }
+}
+
+/* 4. Sửa lỗi Tìm Kiếm (image_7e53c2.png) */
+/* (Bạn cần đảm bảo file header.php đã có logic Mobile Search Fullscreen đã gửi ở turn trước) */
+@media (max-width: 992px) {
+    .search-suggestions { display: none !important; } /* Ẩn dropdown cũ gây lỗi */
+}
