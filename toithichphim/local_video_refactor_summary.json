@@ -1,0 +1,139 @@
+{
+  "project_summary": {
+    "stack": [
+      "PHP",
+      "MySQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vertrigo local server"
+    ],
+    "current_architecture": {
+      "movie_detail_page": {
+        "entry_files": [
+          "chitiet.php",
+          "app/Controllers/MovieController.php",
+          "app/Services/MovieService.php",
+          "app/Views/movie/detail.php"
+        ],
+        "behavior": "Trang chi tiet render server-side, lay du lieu phim theo slug, chuan hoa link_phim va hien thi nut xem phim + trailer popup."
+      },
+      "movie_watch_page": {
+        "entry_files": [
+          "xemphim.php",
+          "app/Controllers/MovieController.php",
+          "app/Views/movie/watch.php",
+          "application/get_movie_detail.php",
+          "app/Api/get_movie_detail.php"
+        ],
+        "behavior": "Trang xem phim render view watch.php, sau do JavaScript fetch API lay thong tin phim va gan phim.link_phim vao iframe de phat."
+      },
+      "admin_movie_management": {
+        "entry_files": [
+          "admin/index_admin.php",
+          "app/Admin/Pages/add_movie.php",
+          "app/Admin/Pages/edit_movie.php",
+          "app/Admin/Api/api_add_movie.php",
+          "app/Admin/Api/api_edit_movie.php"
+        ],
+        "behavior": "Admin them/sua phim qua form AJAX. Du lieu link_phim hien tai duoc nhap dang text va dang huong toi Youtube/iframe."
+      }
+    },
+    "database_state": {
+      "main_table": "phim",
+      "playback_field": "link_phim",
+      "current_values": [
+        "YouTube embed URL",
+        "YouTube watch URL",
+        "raw iframe HTML stored in database"
+      ],
+      "evidence": "Schema va sample data trong csdl/xemphim.sql cho thay link_phim dang chua du lieu YouTube va iframe."
+    },
+    "current_playback_logic": {
+      "watch_page_player": "iframe",
+      "detail_page_trailer_player": "iframe modal",
+      "normalization_points": [
+        "app/Services/MovieService.php",
+        "app/Api/get_movie_detail.php",
+        "app/Admin/Api/api_add_movie.php"
+      ],
+      "normalization_behavior": [
+        "Neu du lieu la iframe thi tach src",
+        "Neu du lieu la watch?v= thi doi sang embed/",
+        "Sau do frontend gan URL vao iframe.src"
+      ]
+    }
+  },
+  "what_must_be_refactored": {
+    "database": [
+      "Them field rieng de luu duong dan file video local, uu tien video_path",
+      "Co the them video_type de xac dinh mime type",
+      "Khong nen tiep tuc de du lieu YouTube va local dung chung mot quy uoc mo ho neu muon de bao tri"
+    ],
+    "admin_upload_flow": [
+      "Them input file vao form them phim",
+      "Them input file vao form sua phim",
+      "Xu ly upload bang PHP voi $_FILES",
+      "Validate file, doi ten file, luu vao thu muc local",
+      "Luu duong dan file vao database"
+    ],
+    "watch_page": [
+      "Thay iframe bang HTML5 video player",
+      "Thay CSS dang viet cho iframe bang CSS cho video",
+      "Thay JavaScript dang gan iframe.src thanh source cho the video"
+    ],
+    "detail_page_trailer_logic": [
+      "Xac dinh trailer co con can giu hay khong",
+      "Neu trailer van dung, can tach logic trailer khoi logic movie file",
+      "Loai bo assumption mac dinh rang link_phim la YouTube embed"
+    ],
+    "api_and_service_layer": [
+      "Bo hoac dieu chinh cac ham normalize hien tai vi chung dang phu thuoc vao YouTube/iframe",
+      "Tra ve duong dan file local thay vi embed URL",
+      "Dam bao watch page va detail page doc dung field moi"
+    ],
+    "file_storage": [
+      "Tao thu muc luu video local, vi du uploads/videos/",
+      "Thong nhat quy uoc luu path trong DB, vi du uploads/videos/ten-file.mp4"
+    ]
+  },
+  "risks_and_notes": {
+    "known_risks": [
+      "Neu doi du lieu truoc khi doi player, trang xem phim se hong vi hien tai phu thuoc iframe",
+      "Neu bo normalize qua som, cac ban ghi cu dang luu iframe/watch URL se loi",
+      "api_add_movie co normalize nhung api_edit_movie khong normalize, du lieu hien tai da co nguy co khong dong nhat",
+      "Trang detail va trang watch dang dung chung link_phim nhung muc dich khong hoan toan giong nhau"
+    ],
+    "missing_parts_for_full_local_video_system": [
+      "Trong code hien tai chua co upload flow cho video",
+      "Chua co field chuyen biet cho video local trong schema hien tai",
+      "Chua co quy uoc luu file video local dang duoc he thong su dung"
+    ],
+    "keep_it_simple_direction": [
+      "Van dung local server",
+      "Khong can cloud",
+      "Khong can streaming server rieng",
+      "Dung HTML5 video va static file la du cho do an sinh vien"
+    ]
+  },
+  "recommended_refactor_order": [
+    "Buoc 1: Chot schema moi de luu duong dan video local",
+    "Buoc 2: Tao thu muc luu video local va quy uoc ten file",
+    "Buoc 3: Refactor admin add/edit de upload file va luu video_path",
+    "Buoc 4: Refactor API/service de tra ve du lieu playback local",
+    "Buoc 5: Refactor trang xem phim tu iframe sang HTML5 video",
+    "Buoc 6: Refactor trailer/detail page neu van can trailer rieng",
+    "Buoc 7: Xu ly du lieu cu dang dung YouTube de tranh vo he thong trong giai doan chuyen doi"
+  ],
+  "requested_goal_summary": {
+    "goal": "Chuyen he thong phim hien tai tu viec nhung YouTube iframe sang su dung file video local tren server de hien thi phim.",
+    "requirements": [
+      "Store movies",
+      "Store video file path",
+      "Upload video files",
+      "Play/stream by HTML5 video player",
+      "Keep the system simple",
+      "Use local server only"
+    ]
+  }
+}

@@ -7,6 +7,15 @@ session_start();
 // Gọi file config (nơi chứa class Google_Client_Lite tự viết)
 require_once __DIR__ . '/google-config.php';
 
+function resolveRoleByEmail($email, $defaultRole = 1) {
+    $email = strtolower(trim((string) $email));
+    $adminEmails = [
+        'jackmian2008@gmail.com' => 0,
+    ];
+
+    return $adminEmails[$email] ?? $defaultRole;
+}
+
 if (isset($_GET['code'])) {
     try {
         // --- PHẦN SỬA ĐỔI CHO KHỚP VỚI CLASS TỰ VIẾT ---
@@ -56,9 +65,11 @@ if (isset($_GET['code'])) {
 
             // --- TRƯỜNG HỢP 1: ĐÃ CÓ TÀI KHOẢN ---
             // Cập nhật thông tin mới nhất
-            $sql = "UPDATE users SET full_name = ?, avatar_url = ?, google_id = ?, auth_provider = 'google' WHERE id = ?";
+            $resolvedRole = resolveRoleByEmail($g_email, isset($user['role']) && $user['role'] !== null ? (int) $user['role'] : 1);
+
+            $sql = "UPDATE users SET full_name = ?, avatar_url = ?, google_id = ?, auth_provider = 'google', role = ? WHERE id = ?";
             $update = $conn->prepare($sql);
-            $update->execute([$g_name, $g_pic, $g_id, $user['id']]);
+            $update->execute([$g_name, $g_pic, $g_id, $resolvedRole, $user['id']]);
             
             // Cập nhật session
             $user['full_name'] = $g_name;
@@ -66,19 +77,19 @@ if (isset($_GET['code'])) {
             $user['auth_provider'] = 'google'; 
             
             // Đảm bảo role không null
-            if (!isset($user['role']) || $user['role'] === null) {
-                $user['role'] = 1; 
-            }
+            $user['role'] = $resolvedRole;
             
             $_SESSION['user'] = $user;
 
         } else {
             // --- TRƯỜNG HỢP 2: NGƯỜI DÙNG MỚI ---
             // Tạo mới user
+            $resolvedRole = resolveRoleByEmail($g_email, 1);
+
             $sql = "INSERT INTO users (google_id, email, full_name, avatar_url, auth_provider, is_active, role) 
-                    VALUES (?, ?, ?, ?, 'google', 1, 1)";
+                    VALUES (?, ?, ?, ?, 'google', 1, ?)";
             $insert = $conn->prepare($sql);
-            $insert->execute([$g_id, $g_email, $g_name, $g_pic]);
+            $insert->execute([$g_id, $g_email, $g_name, $g_pic, $resolvedRole]);
             
             $new_id = $conn->lastInsertId();
             
@@ -88,7 +99,7 @@ if (isset($_GET['code'])) {
                 'full_name' => $g_name, 
                 'avatar_url' => $g_pic,
                 'email' => $g_email,
-                'role' => 1,
+                'role' => $resolvedRole,
                 'auth_provider' => 'google'
             ];
         }

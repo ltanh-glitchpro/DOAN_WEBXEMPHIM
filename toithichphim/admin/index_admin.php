@@ -292,6 +292,7 @@ table {
         <li class="active" onclick="loadContent('dashboard', this)"><i class="fas fa-chart-line"></i> Tổng quan</li>
         <li onclick="loadContent('users', this)"><i class="fas fa-user-friends"></i> Thành viên</li>
         <li onclick="loadContent('movies', this)"><i class="fas fa-film"></i> Quản lý Phim</li>
+        <li onclick="loadContent('genres', this)"><i class="fas fa-list"></i> Quản lý Thể loại</li>
         <li onclick="loadContent('system', this)"><i class="fas fa-cogs"></i> Hệ thống gợi ý</li>
         <li onclick="window.open('../index.php', '_blank')"><i class="fas fa-external-link-alt"></i> Xem Website</li>
         <li onclick="location.href='../logout.php'" style="color: #e74c3c;"><i class="fas fa-sign-out-alt"></i> Đăng xuất</li>

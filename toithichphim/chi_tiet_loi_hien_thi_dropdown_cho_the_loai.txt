@@ -1,0 +1,44 @@
+Mình đã kiểm tra lần lượt tất cả các hướng nghi ngờ chính cho chuyện dropdown `Thể Loại` hiện khung nhưng trống item, và kết quả hiện tại là:
+
+1. **Dữ liệu DB không trống**
+- Bảng `theloai` trên site thật có `15` dòng.
+- Mình đọc trực tiếp được các tên như `Cổ Trang`, `Hài Hước`, `Hành Động`, `Huyền Huyễn`, `Xuyên Không`.
+
+2. **`header.php` không render rỗng**
+- File đang chạy là [D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php](D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php)
+- Đoạn `foreach ($list_theloai as $tl)` có mặt đầy đủ.
+- Mình render thử chính file này bằng PHP CLI và thu được `items=15` trong `<ul class="dropdown-content">`.
+
+3. **Không có rule CSS thứ hai trong codebase đè trực tiếp dropdown**
+- Mình đã quét toàn bộ project `www` theo các selector liên quan:
+  - `.dropdown-content`
+  - `.dropdown-content li a`
+  - `.genre-toggle`
+  - `.has-dropdown`
+- Kết quả: phần dropdown chỉ được định nghĩa ở [D:\VertrigoServ\www\doan2\toithichphim\index.css](D:\VertrigoServ\www\doan2\toithichphim\index.css), không có stylesheet khác ghi đè trực tiếp selector này.
+
+4. **Cấu hình DB của site thật không phải nguyên nhân**
+- [D:\VertrigoServ\www\doan2\toithichphim\config\database.php](D:\VertrigoServ\www\doan2\toithichphim\config\database.php) đang có fallback password `vertrigo`, nên site thật không rơi vào lỗi “kết nối được ở local test nhưng fail ở www”.
+- `db.php` ở `www` cũng đi đúng qua `core/Database.php`.
+
+5. **JS toggle dropdown có mặt và đúng chỗ**
+- Trong [D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php](D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php) vẫn có logic:
+  - bắt `genreDropdown`
+  - bắt `genreTrigger`
+  - toggle class `is-open`
+- Điều này cũng khớp với thực tế bạn thấy “khung dropdown có hiện”.
+
+**Kết luận**
+- Giả thuyết “nguyên liệu trống” là **sai**.
+- Giả thuyết “`foreach` không chạy” cũng **sai**.
+- Giả thuyết “DB site thật bị rỗng hoặc fail kết nối nên dropdown trống” hiện **không đúng** với những gì mình kiểm tra được.
+
+Phần còn lại hợp lý nhất là:
+- item **đã có trong HTML**, nhưng **không hiển thị đúng trên trình duyệt thật**
+- tức là lỗi đang nằm ở **render phía frontend/browser**, không còn ở dữ liệu hay PHP render nữa
+
+Hai file quan trọng nhất mình đã kiểm tra:
+- [D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php](D:\VertrigoServ\www\doan2\toithichphim\app\Views\layouts\header.php)
+- [D:\VertrigoServ\www\doan2\toithichphim\index.css](D:\VertrigoServ\www\doan2\toithichphim\index.css)
+
+Bước tiếp theo hợp lý nhất là mình xử lý theo hướng **ép dropdown hiển thị item rõ ràng hơn bằng CSS/markup chắc chắn hơn**, vì sau vòng kiểm tra này mình đã loại được gần hết các nguyên nhân backend và dữ liệu.
